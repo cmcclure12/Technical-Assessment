@@ -3,10 +3,10 @@ using Problem2.Models;
 
 namespace Problem2.Services;
 
-public class NTreeService
+public class NTreeService: INTreeService
 {
     //adding a sibling node to the end of a level in an n ary tree
-    public static Node AddSiblingToTree(Node node, string employeeName)
+    public Node AddSiblingToTree(Node node, string employeeName)
     {
         //node is referring to the person whose sibling chain is to be added onto
         //checking if there is a starting node to attach a sibling onto and returning null if there isnt
@@ -23,7 +23,7 @@ public class NTreeService
         return node.NextSibling;
     }
 
-    public static Node AddChildToTree(Node node, string employeeName)
+    public Node AddChildToTree(Node node, string employeeName)
     {
         //checking if the entered parent node exists
         if(node == null)
@@ -41,5 +41,34 @@ public class NTreeService
             //if its the first child for that parent then adding it to the parent
             return node.FirstChild = new Node(employeeName);
         }
+    }
+
+    public List<string> FindSubordinates(Node rootOfHierarchy)
+    {
+        //creating a list to store all the subordinates of the chosen root(boss)
+        List<string> subordinates = new List<string>();
+        //checking if the entered root node exists
+        if(rootOfHierarchy == null)
+        {
+            return null;
+        }
+
+        //collecting all siblings of a parent nodes children and diving into individual siblings children
+        //to collect all subordinates and add them to the list
+        while(rootOfHierarchy != null)
+        {
+
+            subordinates.Add(rootOfHierarchy.EmployeeName);
+            //if current node has a child
+            if(rootOfHierarchy.FirstChild!= null)
+            {
+                //recursively collecting the child node and all of its children before going onto next sibling
+                FindSubordinates(rootOfHierarchy.FirstChild);
+            }
+            rootOfHierarchy = rootOfHierarchy.NextSibling;
+        }
+
+        return subordinates;
+        
     }
 }
