@@ -53,6 +53,7 @@ public class NTreeService: INTreeService
         {
             return subordinates;
         }
+        //the pointer that goes from one sibling through to all siblings of the parent nodes children
         Node? currentNode = rootOfHierarchy.FirstChild;
 
         //collecting all siblings of a parent nodes children and diving into individual siblings children
