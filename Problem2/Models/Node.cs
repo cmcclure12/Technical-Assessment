@@ -6,11 +6,12 @@ public class Node
 {
     public string EmployeeName{get;set;} = string.Empty;
 
-    public Node FirstChild {get;set;} 
-    public Node NextSibling{get;set;}
+    public Node? FirstChild {get;set;} 
+    public Node? NextSibling{get;set;}
     
-    public Node(string name)
+    public Node(string EmployeeName)
     {
-        EmployeeName = name;
+        this.EmployeeName = EmployeeName;
+        
     }
 }

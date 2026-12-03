@@ -43,29 +43,32 @@ public class NTreeService: INTreeService
         }
     }
 
-    public List<string> FindSubordinates(Node rootOfHierarchy)
+    public List<string> FindSubordinates(Node? rootOfHierarchy)
     {
         //creating a list to store all the subordinates of the chosen root(boss)
         List<string> subordinates = new List<string>();
-        //checking if the entered root node exists
-        if(rootOfHierarchy == null)
+        
+        //checking if rootOfHierarchy is null or has no children
+        if(rootOfHierarchy == null || rootOfHierarchy.FirstChild == null)
         {
-            return null;
+            return subordinates;
         }
+        Node? currentNode = rootOfHierarchy.FirstChild;
 
         //collecting all siblings of a parent nodes children and diving into individual siblings children
         //to collect all subordinates and add them to the list
-        while(rootOfHierarchy != null)
+        while(currentNode != null)
         {
 
-            subordinates.Add(rootOfHierarchy.EmployeeName);
+
+            subordinates.Add(currentNode.EmployeeName);
             //if current node has a child
-            if(rootOfHierarchy.FirstChild!= null)
+            if(currentNode.FirstChild!= null)
             {
                 //recursively collecting the child node and all of its children before going onto next sibling
-                FindSubordinates(rootOfHierarchy.FirstChild);
+                subordinates.AddRange(FindSubordinates(currentNode));
             }
-            rootOfHierarchy = rootOfHierarchy.NextSibling;
+            currentNode = currentNode.NextSibling;
         }
 
         return subordinates;
